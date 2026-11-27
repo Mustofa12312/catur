@@ -65,9 +65,20 @@ export function SettingsView({ settings, onUpdateSettings }) {
 
       {/* Board Theme Settings */}
       <div className="bg-arena-card border border-arena-border rounded-2xl p-6 space-y-4 shadow-xl">
-        <div className="flex items-center space-x-2">
-          <Palette className="w-5 h-5 text-blue-400" />
-          <h2 className="text-base font-bold text-white">Tema Warna Papan Catur</h2>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <Palette className="w-5 h-5 text-blue-400" />
+            <h2 className="text-base font-bold text-white">Tema Visual Papan Catur</h2>
+          </div>
+          <div className="flex items-center space-x-2 bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800">
+            <span className="text-xs font-semibold text-slate-300">Mode 3D (Staunton):</span>
+            <input
+              type="checkbox"
+              checked={settings.is3D ?? true}
+              onChange={(e) => onUpdateSettings({ ...settings, is3D: e.target.checked })}
+              className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
